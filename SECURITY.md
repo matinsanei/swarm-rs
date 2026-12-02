@@ -63,6 +63,13 @@ the report private until a fix is released and you are credited (if desired).
 - Keep `auto_merge = false` unless branch protection and CI independently gate merges.
 - Rotate credentials after any suspected exposure, and inspect `.swarm/logs/events.jsonl`.
 
+## Known advisories
+
+`cargo audit` is run in CI and must report no vulnerabilities. At the time of writing it reports one
+*allowed warning*: `RUSTSEC-2026-0543` (`chrono` is flagged as unmaintained). This is a maintenance
+signal, not a known vulnerability; migrating the timestamp layer to a maintained library is tracked
+as follow-up work. Any real vulnerability fails CI.
+
 ## Out of scope
 
 - Vulnerabilities that require the operator to intentionally disable documented controls.
