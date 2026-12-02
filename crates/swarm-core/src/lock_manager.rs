@@ -10,7 +10,9 @@ use uuid::Uuid;
 pub enum LockError {
     #[error("sqlite error: {0}")]
     Db(#[from] rusqlite::Error),
-    #[error("scope '{requested}' conflicts with active lock '{existing}' held by worker '{worker}'")]
+    #[error(
+        "scope '{requested}' conflicts with active lock '{existing}' held by worker '{worker}'"
+    )]
     ScopeConflict {
         requested: String,
         existing: String,

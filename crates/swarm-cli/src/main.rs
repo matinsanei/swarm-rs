@@ -7,7 +7,11 @@ use swarm_github::GitHubClient;
 use tracing::info;
 
 #[derive(Parser)]
-#[command(name = "swarm", version, about = "CLI-only multi-agent GitHub engineering swarm")]
+#[command(
+    name = "swarm",
+    version,
+    about = "CLI-only multi-agent GitHub engineering swarm"
+)]
 struct Cli {
     #[arg(long, default_value = "swarm.toml")]
     config: PathBuf,
@@ -52,8 +56,7 @@ enum Commands {
 async fn main() -> Result<()> {
     tracing_subscriber::fmt()
         .with_env_filter(
-            tracing_subscriber::EnvFilter::try_from_default_env()
-                .unwrap_or_else(|_| "info".into()),
+            tracing_subscriber::EnvFilter::try_from_default_env().unwrap_or_else(|_| "info".into()),
         )
         .init();
 
@@ -63,7 +66,8 @@ async fn main() -> Result<()> {
         Commands::Init => {
             std::fs::create_dir_all(".swarm/logs")?;
             std::fs::create_dir_all(".swarm/worktrees")?;
-            if !PathBuf::from("swarm.toml").exists() && PathBuf::from("swarm.example.toml").exists() {
+            if !PathBuf::from("swarm.toml").exists() && PathBuf::from("swarm.example.toml").exists()
+            {
                 std::fs::copy("swarm.example.toml", "swarm.toml")?;
             }
             println!("Initialized .swarm/ directories and swarm.toml");
@@ -102,7 +106,10 @@ async fn main() -> Result<()> {
                 })?;
             }
 
-            info!(workers = cfg.swarm.workers, dry_run, "starting swarm orchestrator");
+            info!(
+                workers = cfg.swarm.workers,
+                dry_run, "starting swarm orchestrator"
+            );
             let orch = SwarmOrchestrator::new(cfg, ".", gh)?;
             orch.run_dag(dag, dry_run).await?;
         }

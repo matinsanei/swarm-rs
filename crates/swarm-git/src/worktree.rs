@@ -46,8 +46,11 @@ impl WorktreeManager {
             let _ = self.remove_worktree(&wt_path).await;
         }
         let wt_str = wt_path.to_string_lossy().to_string();
-        self.git(&self.repo_root, &["worktree", "add", "-B", &branch, &wt_str, base_branch])
-            .await?;
+        self.git(
+            &self.repo_root,
+            &["worktree", "add", "-B", &branch, &wt_str, base_branch],
+        )
+        .await?;
         info!(%branch, path = %wt_str, "created isolated git worktree");
         Ok((wt_path, branch))
     }
@@ -70,7 +73,11 @@ impl WorktreeManager {
         Ok(true)
     }
 
-    pub async fn diff_against(&self, wt_path: &Path, base_branch: &str) -> Result<String, GitError> {
+    pub async fn diff_against(
+        &self,
+        wt_path: &Path,
+        base_branch: &str,
+    ) -> Result<String, GitError> {
         let out = self.git(wt_path, &["diff", base_branch]).await?;
         Ok(out.stdout)
     }

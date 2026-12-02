@@ -172,10 +172,7 @@ impl OmniRouteClient {
                             .next()
                             .and_then(|c| c.message.content)
                             .unwrap_or_default();
-                        let tokens = parsed
-                            .usage
-                            .and_then(|u| u.total_tokens)
-                            .unwrap_or(0);
+                        let tokens = parsed.usage.and_then(|u| u.total_tokens).unwrap_or(0);
                         self.breaker.record_success(model);
                         self.budget.add_tokens(task_id, tokens);
                         info!(%task_id, %role, %model, tokens, "gateway completion succeeded");

@@ -4,7 +4,9 @@ use chrono::Utc;
 use std::path::Path;
 use std::sync::Arc;
 use swarm_core::lock_manager::scopes_overlap;
-use swarm_core::{AuditEvent, AuditLogger, LockManager, SwarmConfig, TaskDag, TaskNode, TaskStatus};
+use swarm_core::{
+    AuditEvent, AuditLogger, LockManager, SwarmConfig, TaskDag, TaskNode, TaskStatus,
+};
 use swarm_gateway::{ChatMessage, OmniRouteClient};
 use swarm_git::WorktreeManager;
 use swarm_github::GitHubClient;
@@ -132,7 +134,9 @@ async fn execute_task(
                 &[
                     ChatMessage {
                         role: "system".into(),
-                        content: "You are a root-cause Rust/systems engineer. Output valid JSON only.".into(),
+                        content:
+                            "You are a root-cause Rust/systems engineer. Output valid JSON only."
+                                .into(),
                     },
                     ChatMessage {
                         role: "user".into(),
@@ -152,7 +156,11 @@ async fn execute_task(
                 .iter()
                 .any(|s| scopes_overlap(&edit.path, s));
             if !in_scope {
-                anyhow::bail!("scope violation: {} outside {:?}", edit.path, task.scope_paths);
+                anyhow::bail!(
+                    "scope violation: {} outside {:?}",
+                    edit.path,
+                    task.scope_paths
+                );
             }
             let target = wt_path.join(&edit.path);
             if let Some(parent) = target.parent() {
@@ -169,7 +177,9 @@ async fn execute_task(
             continue;
         }
 
-        let diff = git.diff_against(&wt_path, &config.swarm.base_branch).await?;
+        let diff = git
+            .diff_against(&wt_path, &config.swarm.base_branch)
+            .await?;
         let review_resp = gateway
             .complete_for_role(
                 &task.id,

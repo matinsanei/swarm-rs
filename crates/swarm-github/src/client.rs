@@ -1,4 +1,4 @@
-use reqwest::header::{ACCEPT, AUTHORIZATION, HeaderMap, HeaderValue, USER_AGENT};
+use reqwest::header::{HeaderMap, HeaderValue, ACCEPT, AUTHORIZATION, USER_AGENT};
 use reqwest::Client;
 use serde::{Deserialize, Serialize};
 use thiserror::Error;
@@ -60,7 +60,10 @@ pub struct GitHubClient {
 }
 
 impl GitHubClient {
-    pub fn from_env(owner: impl Into<String>, repo: impl Into<String>) -> Result<Self, GitHubError> {
+    pub fn from_env(
+        owner: impl Into<String>,
+        repo: impl Into<String>,
+    ) -> Result<Self, GitHubError> {
         let token = std::env::var("GITHUB_TOKEN").map_err(|_| GitHubError::MissingToken)?;
         let mut headers = HeaderMap::new();
         headers.insert(USER_AGENT, HeaderValue::from_static("swarm-rs/0.1"));
