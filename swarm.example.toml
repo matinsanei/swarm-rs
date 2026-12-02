@@ -1,6 +1,9 @@
 [swarm]
+# Parallel task workers.
 workers = 4
+# Scope-lease time-to-live; leases are renewed automatically while a task runs.
 lease_ttl_secs = 600
+# Coder/reviewer retry rounds before escalating to a human.
 max_review_rounds = 3
 base_branch = "main"
 state_db = ".swarm/state.db"
@@ -8,15 +11,46 @@ audit_log = ".swarm/logs/events.jsonl"
 worktree_root = ".swarm/worktrees"
 test_command = "cargo test --workspace"
 lint_command = "cargo clippy --workspace --all-targets -- -D warnings"
+# Merging stays opt-in: Red/Green + local review are necessary but not
+# sufficient evidence for unattended merges in every repository.
 auto_merge = false
+
+# Defensive limits applied to untrusted model output.
+max_edits_per_round = 50
+max_file_bytes = 1048576
+max_diff_chars = 200000
+command_timeout_secs = 1800
+require_tests = true
+max_tasks = 200
+
+# Used when an issue does not declare `Scope:` or a `scope:` label.
+default_scope_paths = ["src", "crates"]
+# Never writable by an agent, regardless of scope.
+forbidden_paths = [
+  ".git",
+  ".swarm",
+  ".github/workflows",
+  ".cargo/config",
+  ".cargo/config.toml",
+  ".gitmodules",
+]
+# Requires a deliberate opt-in because workflow files can exfiltrate secrets.
+allow_workflow_edits = false
+test_path_patterns = ["tests", "test", "test_", "_test.rs", "_tests.rs", ".test.", ".spec."]
 
 [gateway]
 base_url = "http://127.0.0.1:20128/v1"
 api_key_env = "LLM_GATEWAY_API_KEY"
 timeout_secs = 120
+# 0 means unlimited (not recommended).
 max_tokens_per_task = 120000
 failure_threshold = 3
 cooldown_secs = 60
+max_retries = 2
+retry_backoff_ms = 400
+max_response_bytes = 4194304
+# Plain HTTP is only permitted for loopback hosts unless this is enabled.
+allow_insecure_http = false
 
 [gateway.roles]
 planner = ["claude-sonnet-4", "gpt-4.1", "gemini-2.5-pro"]

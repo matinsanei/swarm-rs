@@ -10,16 +10,23 @@ members = [
 ]
 
 [workspace.package]
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
+rust-version = "1.85"
 license = "MIT OR Apache-2.0"
 authors = ["Matin Mojazab Sanei <saneimatin33@gmail.com>"]
 repository = "https://github.com/matinsanei/swarm-rs"
+description = "Deterministic, security-hardened multi-agent GitHub engineering swarm"
+readme = "README.md"
+keywords = ["agents", "automation", "github", "orchestration", "llm"]
+categories = ["command-line-utilities", "development-tools"]
 
 [workspace.dependencies]
 anyhow = "1.0"
+async-trait = "0.1"
 chrono = { version = "0.4", features = ["serde"] }
 clap = { version = "4.5", features = ["derive", "env"] }
+regex = "1.11"
 reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
 rusqlite = { version = "0.32", features = ["bundled"] }
 serde = { version = "1.0", features = ["derive"] }
@@ -29,4 +36,25 @@ tokio = { version = "1.41", features = ["full"] }
 toml = "0.8"
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+url = "2.5"
 uuid = { version = "1.11", features = ["v4"] }
+
+# Dev-only dependencies
+assert_cmd = "2.0"
+predicates = "3.1"
+tempfile = "3.14"
+wiremock = "0.6"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+dbg_macro = "deny"
+todo = "deny"
+unimplemented = "deny"
+unwrap_used = "warn"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
