@@ -1,0 +1,26 @@
+[swarm]
+workers = 4
+lease_ttl_secs = 600
+max_review_rounds = 3
+base_branch = "main"
+state_db = ".swarm/state.db"
+audit_log = ".swarm/logs/events.jsonl"
+worktree_root = ".swarm/worktrees"
+test_command = "cargo test --workspace"
+lint_command = "cargo clippy --workspace --all-targets -- -D warnings"
+auto_merge = false
+
+[gateway]
+base_url = "http://127.0.0.1:20128/v1"
+api_key_env = "LLM_GATEWAY_API_KEY"
+timeout_secs = 120
+max_tokens_per_task = 120000
+failure_threshold = 3
+cooldown_secs = 60
+
+[gateway.roles]
+planner = ["claude-sonnet-4", "gpt-4.1", "gemini-2.5-pro"]
+coder = ["claude-sonnet-4", "deepseek-chat", "qwen-2.5-coder-32b"]
+tester = ["claude-sonnet-4", "gpt-4.1-mini", "deepseek-chat"]
+reviewer = ["gemini-2.5-pro", "claude-opus-4", "gpt-4.1"]
+conflict_resolver = ["claude-sonnet-4", "gpt-4.1"]
